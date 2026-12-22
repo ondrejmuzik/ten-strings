@@ -8,7 +8,9 @@
 	--line: light-dark(#ead9b5, #1d4a64);
 	--accent: light-dark(#c1121f, #f47a80);
 	--on-accent: light-dark(#ffffff, #2a0003);
-	font-family: system-ui, sans-serif;
+	/* Bundled with the app (@fontsource-variable/instrument-sans), so it works offline. */
+	font-family: 'Instrument Sans Variable', system-ui, sans-serif;
+	letter-spacing: 0.01em;
 	line-height: 1.4;
 }
 

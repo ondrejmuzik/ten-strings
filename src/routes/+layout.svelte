@@ -10,6 +10,7 @@
 	import { initSync } from '#lib/state/sync.svelte.ts';
 	import { initTimer } from '#lib/state/timer.svelte.ts';
 	import { initWakeLock } from '#lib/state/wakelock.svelte.ts';
+	import '@fontsource-variable/instrument-sans';
 	import '../app.css';
 	import type { LayoutProps } from './$types';
 
