@@ -108,6 +108,8 @@ header {
 	align-items: center;
 	gap: 0.75rem;
 	padding: calc(0.4rem + env(safe-area-inset-top)) 0.75rem 0.4rem;
+	background: var(--card);
+	border-bottom: 1px solid var(--line);
 }
 
 main {
@@ -170,11 +172,15 @@ nav a[aria-current='page'] {
 		grid-template-areas: 'header header' 'nav nav' 'main aside';
 	}
 
+	/* Header and tabs form one band above the content. */
+	header {
+		border-bottom: 0;
+	}
+
 	nav {
 		justify-content: center;
 		border-top: 0;
 		border-bottom: 1px solid var(--line);
-		background: none;
 	}
 
 	nav a {
