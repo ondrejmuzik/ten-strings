@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Play from '@lucide/svelte/icons/play';
+	import Square from '@lucide/svelte/icons/square';
 	import { MAX_BPM, MIN_BPM, metronome, setBpm, tap, toggle } from '../state/metronome.svelte.ts';
 	import { prefs, savePrefs } from '../state/store.svelte.ts';
 </script>
@@ -49,7 +51,9 @@
 		<button onclick={tap}>Tap</button>
 	</div>
 
-	<button class="play primary" onclick={toggle}>{metronome.running ? '■ Stop' : '▶ Start'}</button>
+	<button class="play primary with-icon" onclick={toggle}>
+		{#if metronome.running}<Square size={18} fill="currentColor" aria-hidden="true" /> Stop{:else}<Play size={18} fill="currentColor" aria-hidden="true" /> Start{/if}
+	</button>
 </section>
 
 <style>
@@ -62,6 +66,7 @@
 		display: flex;
 		justify-content: center;
 		gap: 0.75rem;
+		margin: 1rem 0 0.5rem;
 	}
 	.beats span {
 		width: 1rem;

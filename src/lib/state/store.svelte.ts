@@ -2,6 +2,7 @@ import { chords as allChords } from '../data/chords.ts';
 import { imported } from '../data/imported.ts';
 import type { Naming } from '../data/naming.ts';
 import type { Instrument, Week } from '../data/types.ts';
+import type { DrillOrder } from './drill.ts';
 import { merge, type Entries, type Entry } from './merge.ts';
 
 const ENTRIES_KEY = 'strum.entries';
@@ -33,6 +34,10 @@ interface Prefs {
 	bpm: number;
 	beats: 2 | 3 | 4;
 	accent: boolean;
+	/** Practice screen: all selected chords, or the Changes drill. */
+	practiceView: 'chords' | 'changes';
+	drillOrder: DrillOrder;
+	drillShow: 'diagram' | 'name';
 }
 
 const defaultPrefs: Prefs = {
@@ -42,7 +47,10 @@ const defaultPrefs: Prefs = {
 	focus: { guitar: null, ukulele: null },
 	bpm: 70,
 	beats: 4,
-	accent: true
+	accent: true,
+	practiceView: 'chords',
+	drillOrder: 'shuffle',
+	drillShow: 'diagram'
 };
 
 export const prefs = $state<Prefs>(load(PREFS_KEY, defaultPrefs));

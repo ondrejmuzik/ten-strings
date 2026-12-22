@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Check from '@lucide/svelte/icons/check';
+	import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
 	import { prefs, savePrefs, store } from '#lib/state/store.svelte.ts';
 	import { signIn, signOut, sync } from '#lib/state/sync.svelte.ts';
 	import { updateWakeLock, wake, type WakeStatus } from '#lib/state/wakelock.svelte.ts';
@@ -56,8 +58,8 @@
 			</select>
 		</label>
 		<p class="muted">
-			The timer in the header shows how long this session has run. It is highlighted with a ✓ once you reach the goal. Tap it
-			to pause; while paused, ↺ starts a new session. After an hour away from the app, a new session starts by itself.
+			The timer in the header shows how long this session has run. It is highlighted with a <Check size={14} strokeWidth={3} aria-label="tick" /> once you reach the goal.
+			Tap it to pause; while paused, <RotateCcw size={14} aria-label="the reset button" /> starts a new session. After an hour away from the app, a new session starts by itself.
 		</p>
 	</div>
 

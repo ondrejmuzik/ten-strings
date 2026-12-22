@@ -5,6 +5,7 @@ import { imported } from './data/imported.ts';
 import { formatText, noteName } from './data/naming.ts';
 import { ukulelePlan } from './data/ukulele.ts';
 import { merge, newer } from './state/merge.ts';
+import { nextChord } from './state/drill.ts';
 import { elapsed, formatElapsed, freshSession, IDLE_MS, revive, togglePause } from './state/session.ts';
 
 const plans = [guitarPlan, ukulelePlan];
@@ -92,5 +93,24 @@ describe('session timer', () => {
 		expect(revive(s, t0 + IDLE_MS).start).toBe(t0);
 		expect(revive(s, t0 + IDLE_MS + 1).start).toBe(t0 + IDLE_MS + 1);
 		expect(revive(null, t0).start).toBe(t0);
+	});
+});
+
+describe('changes drill', () => {
+	const pool = ['A', 'D', 'E'];
+	it('loops through the chords in order', () => {
+		expect(nextChord(pool, undefined, 'order')).toBe('A');
+		expect(nextChord(pool, 'D', 'order')).toBe('E');
+		expect(nextChord(pool, 'E', 'order')).toBe('A');
+	});
+	it('never repeats a chord when shuffled', () => {
+		let prev: string | undefined;
+		for (let i = 0; i < 200; i++) {
+			const next = nextChord(pool, prev, 'shuffle');
+			expect(pool).toContain(next);
+			expect(next).not.toBe(prev);
+			prev = next;
+		}
+		expect(nextChord(['Am', 'E'], 'Am', 'shuffle')).toBe('E');
 	});
 });

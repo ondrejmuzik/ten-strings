@@ -1,4 +1,9 @@
 <script lang="ts">
+	import Grid3x3 from '@lucide/svelte/icons/grid-3x3';
+	import Music from '@lucide/svelte/icons/music';
+	import Settings from '@lucide/svelte/icons/settings';
+	import Square from '@lucide/svelte/icons/square';
+	import SquareCheck from '@lucide/svelte/icons/square-check';
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
@@ -17,10 +22,10 @@
 	let { children }: LayoutProps = $props();
 
 	const tabs = [
-		{ path: '/', label: 'Plan', icon: '☑' },
-		{ path: '/practice', label: 'Practice', icon: '♩' },
-		{ path: '/chords', label: 'Chords', icon: '▦' },
-		{ path: '/settings', label: 'Settings', icon: '⚙' }
+		{ path: '/', label: 'Plan', icon: SquareCheck },
+		{ path: '/practice', label: 'Practice', icon: Music },
+		{ path: '/chords', label: 'Chords', icon: Grid3x3 },
+		{ path: '/settings', label: 'Settings', icon: Settings }
 	] as const;
 	const instruments: [Instrument, string][] = [
 		['guitar', 'Guitar'],
@@ -50,7 +55,9 @@
 	<header>
 		<div>
 			{#if metronome.running && !practising && !wide}
-				<button class="primary" onclick={stop}>■ {prefs.bpm}</button>
+				<button class="primary with-icon" onclick={stop} aria-label="Stop metronome"
+					><Square size={14} fill="currentColor" aria-hidden="true" /> {prefs.bpm}</button
+				>
 			{/if}
 		</div>
 		<div class="segmented" role="group" aria-label="Instrument">
@@ -64,7 +71,7 @@
 	<nav aria-label="Main">
 		{#each tabs as tab (tab.path)}
 			<a href={resolve(tab.path)} aria-current={page.route.id === tab.path ? 'page' : undefined}>
-				<span aria-hidden="true">{tab.icon}</span>
+				<tab.icon aria-hidden="true" />
 				{tab.label}
 			</a>
 		{/each}

@@ -3,7 +3,8 @@
 	import { noteName } from '../data/naming.ts';
 	import { store } from '../state/store.svelte.ts';
 
-	let { chord }: { chord: Chord } = $props();
+	/** `big` draws it larger, for the Changes drill. */
+	let { chord, big = false }: { chord: Chord; big?: boolean } = $props();
 
 	const GAP = 16;
 	const FRET = 20;
@@ -22,7 +23,7 @@
 	const x = (string: number) => LEFT + string * GAP;
 </script>
 
-<figure>
+<figure class={{ big }}>
 	<figcaption>{name}</figcaption>
 	<svg
 		viewBox="0 0 {width} {TOP + FRET * FRETS + 6}"
@@ -66,12 +67,18 @@
 		font-size: 1.05rem;
 		white-space: nowrap;
 	}
+	.big figcaption {
+		font-size: 1.6rem;
+	}
 	svg {
 		width: 100%;
 		max-width: 130px;
 		min-height: 0;
 		flex: 1;
 		overflow: visible;
+	}
+	.big svg {
+		max-width: 240px;
 	}
 	.grid {
 		stroke: var(--muted);

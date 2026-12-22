@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
+	import Check from '@lucide/svelte/icons/check';
+	import ExternalLink from '@lucide/svelte/icons/external-link';
 	import { untrack } from 'svelte';
 	import Checklist from '#lib/components/Checklist.svelte';
 	import { guitarPlan } from '#lib/data/guitar.ts';
@@ -66,7 +68,9 @@
 				<details class="card" id={week.id} open={week === next}>
 					<summary>
 						<strong>Week {week.n}</strong> · {t(week.title)}
-						<span class="count">{complete(week) ? '✓' : `${doneCount(week)}/${week.items.length}`}</span>
+						<span class="count">
+							{#if complete(week)}<Check size={18} strokeWidth={3} aria-label="Complete" />{:else}{doneCount(week)}/{week.items.length}{/if}
+						</span>
 						{#if week === next}<span class="badge">NEXT</span>{/if}
 					</summary>
 					<Checklist items={week.items} />
@@ -90,7 +94,7 @@
 						</label>
 						{#if song.url}
 							<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-							<a href={song.url} target="_blank" rel="noreferrer">Chords ↗</a>
+							<a href={song.url} target="_blank" rel="noreferrer">Chords <ExternalLink size={14} aria-hidden="true" /></a>
 						{/if}
 					</div>
 				{/each}
