@@ -9,11 +9,5 @@ const done = [
 	'u-w4-2'
 ];
 
-/**
- * Timestamp 1 is older than any real change, so whatever you do in the app wins.
- * The five old sessions have no known date (value 0): they count towards the total only.
- */
-export const imported: Entries = Object.fromEntries([
-	...done.map((id) => [`done:${id}`, { v: true, at: 1 }]),
-	...[1, 2, 3, 4, 5].map((i) => [`session:ukulele:import-${i}`, { v: 0, at: 1 }])
-]);
+/** Timestamp 1 is older than any real change, so whatever you do in the app wins. */
+export const imported: Entries = Object.fromEntries(done.map((id) => [`done:${id}`, { v: true, at: 1 }]));

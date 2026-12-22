@@ -6,7 +6,6 @@ import { merge, type Entries, type Entry } from './merge.ts';
 
 const ENTRIES_KEY = 'strum.entries';
 const PREFS_KEY = 'strum.prefs';
-const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
 function load<T>(key: string, fallback: T): T {
 	try {
@@ -89,26 +88,6 @@ export const store = {
 	},
 	set leftHanded(value: boolean) {
 		set('setting:leftHanded', value);
-	},
-
-	/** Logged sessions. A removed one has the value false. */
-	sessions(instrument: Instrument) {
-		const times = Object.entries(entries)
-			.filter(([key, e]) => key.startsWith(`session:${instrument}:`) && e.v !== false)
-			.map(([, e]) => Number(e.v));
-		return {
-			total: times.length,
-			lastWeek: times.filter((t) => t > Date.now() - WEEK_MS).length
-		};
-	},
-	logSession(instrument: Instrument) {
-		const now = Date.now();
-		const key = `session:${instrument}:${now}-${Math.random().toString(36).slice(2, 7)}`;
-		set(key, now);
-		return key;
-	},
-	removeSession(key: string) {
-		set(key, false);
 	}
 };
 

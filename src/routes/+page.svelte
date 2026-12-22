@@ -14,8 +14,6 @@
 	const complete = (week: Week) => doneCount(week) === week.items.length;
 	let completed = $derived(weeks.filter(complete).length);
 	let next = $derived(weeks.find((week) => !complete(week)));
-	let sessions = $derived(store.sessions(prefs.instrument));
-	let logged = $state<{ key: string; instrument: string } | null>(null);
 
 	const t = (text: string) => formatText(text, store.naming);
 
@@ -42,22 +40,7 @@
 				>
 			{/each}
 		</div>
-		<p>
-			<strong>{completed} of {weeks.length}</strong> weeks complete ·
-			<strong>{sessions.lastWeek}</strong> sessions in the last 7 days · {sessions.total} in total
-		</p>
-		{#if logged && logged.instrument === prefs.instrument}
-			<button
-				onclick={() => {
-					store.removeSession(logged!.key);
-					logged = null;
-				}}>Session logged ✓ Undo</button
-			>
-		{:else}
-			<button class="primary" onclick={() => (logged = { key: store.logSession(prefs.instrument), instrument: prefs.instrument })}>
-				Log today’s session
-			</button>
-		{/if}
+		<p><strong>{completed} of {weeks.length}</strong> weeks complete</p>
 
 		{#if plan.setup}
 			<details class="card">
