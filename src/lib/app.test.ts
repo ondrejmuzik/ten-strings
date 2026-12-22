@@ -5,6 +5,7 @@ import { imported } from './data/imported.ts';
 import { formatText, noteName } from './data/naming.ts';
 import { ukulelePlan } from './data/ukulele.ts';
 import { merge, newer } from './state/merge.ts';
+import { elapsed, formatElapsed, freshSession, IDLE_MS, revive, togglePause } from './state/session.ts';
 
 const plans = [guitarPlan, ukulelePlan];
 const ids = plans.flatMap((plan) => [
@@ -69,5 +70,27 @@ describe('sync merge', () => {
 	});
 	it('finds what the server lacks', () => {
 		expect(newer(merge(old, remote), remote)).toEqual({ b: old.b });
+	});
+});
+
+describe('session timer', () => {
+	const t0 = 1_000_000;
+	it('formats minutes, and hours from an hour', () => {
+		expect(formatElapsed(0)).toBe('0:00');
+		expect(formatElapsed(245_999)).toBe('4:05');
+		expect(formatElapsed(3_729_000)).toBe('1:02:09');
+	});
+	it('does not count paused time', () => {
+		let s = freshSession(t0);
+		s = togglePause(s, t0 + 60_000);
+		expect(elapsed(s, t0 + 600_000)).toBe(60_000);
+		s = togglePause(s, t0 + 600_000);
+		expect(elapsed(s, t0 + 630_000)).toBe(90_000);
+	});
+	it('keeps a recent session and starts a new one after an hour away', () => {
+		const s = freshSession(t0);
+		expect(revive(s, t0 + IDLE_MS).start).toBe(t0);
+		expect(revive(s, t0 + IDLE_MS + 1).start).toBe(t0 + IDLE_MS + 1);
+		expect(revive(null, t0).start).toBe(t0);
 	});
 });

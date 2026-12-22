@@ -88,6 +88,14 @@ export const store = {
 	},
 	set leftHanded(value: boolean) {
 		set('setting:leftHanded', value);
+	},
+	/** Minutes of practice after which the header timer shows a tick; 0 is off. */
+	get goalMinutes(): number {
+		const v = entries['setting:goalMinutes']?.v;
+		return typeof v === 'number' ? v : 15;
+	},
+	set goalMinutes(value: number) {
+		set('setting:goalMinutes', value);
 	}
 };
 

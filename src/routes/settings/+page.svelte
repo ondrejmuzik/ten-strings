@@ -3,6 +3,8 @@
 	import { signIn, signOut, sync } from '#lib/state/sync.svelte.ts';
 	import { updateWakeLock, wake, type WakeStatus } from '#lib/state/wakelock.svelte.ts';
 
+	const goals = [0, 10, 15, 20, 30, 45, 60];
+
 	const wakeText: Record<WakeStatus, string> = {
 		on: 'Active: the screen will stay on while the app is visible.',
 		off: 'Not active.',
@@ -45,6 +47,21 @@
 	</div>
 
 	<div class="card">
+		<label>
+			<span>Practice goal</span>
+			<select value={store.goalMinutes} onchange={(e) => (store.goalMinutes = Number(e.currentTarget.value))}>
+				{#each goals as minutes (minutes)}
+					<option value={minutes}>{minutes ? `${minutes} min` : 'Off'}</option>
+				{/each}
+			</select>
+		</label>
+		<p class="muted">
+			The timer in the header shows how long this session has run. It is highlighted with a ✓ once you reach the goal. Tap it
+			to pause; while paused, ↺ starts a new session. After an hour away from the app, a new session starts by itself.
+		</p>
+	</div>
+
+	<div class="card">
 		<h2>Sync</h2>
 		{#if !sync.configured}
 			<p class="muted">Not set up yet. Progress is saved on this device only.</p>
@@ -72,6 +89,16 @@
 		width: 1.5rem;
 		height: 1.5rem;
 		accent-color: var(--accent);
+	}
+	select {
+		font: inherit;
+		font-size: max(1rem, 16px);
+		color: var(--text);
+		background: var(--card);
+		border: 1px solid var(--line);
+		border-radius: 0.6rem;
+		min-height: 2.75rem;
+		padding: 0 0.6rem;
 	}
 	h2 {
 		margin-top: 0.75rem;

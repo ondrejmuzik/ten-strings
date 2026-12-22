@@ -4,9 +4,11 @@
 	import { page } from '$app/state';
 	import type { Instrument } from '#lib/data/types.ts';
 	import PracticePanel from '#lib/components/PracticePanel.svelte';
+	import SessionTimer from '#lib/components/SessionTimer.svelte';
 	import { metronome, stop } from '#lib/state/metronome.svelte.ts';
 	import { prefs, setInstrument } from '#lib/state/store.svelte.ts';
 	import { initSync } from '#lib/state/sync.svelte.ts';
+	import { initTimer } from '#lib/state/timer.svelte.ts';
 	import { initWakeLock } from '#lib/state/wakelock.svelte.ts';
 	import '../app.css';
 	import type { LayoutProps } from './$types';
@@ -33,24 +35,29 @@
 		query.addEventListener('change', update);
 		update();
 		const releaseWake = initWakeLock();
+		const stopTimer = initTimer();
 		initSync();
 		return () => {
 			query.removeEventListener('change', update);
 			releaseWake();
+			stopTimer();
 		};
 	});
 </script>
 
 <div class={['app', { split: wide && !practising }]}>
 	<header>
+		<div>
+			{#if metronome.running && !practising && !wide}
+				<button class="primary" onclick={stop}>■ {prefs.bpm}</button>
+			{/if}
+		</div>
 		<div class="segmented" role="group" aria-label="Instrument">
 			{#each instruments as [id, label] (id)}
 				<button aria-pressed={prefs.instrument === id} onclick={() => setInstrument(id)}>{label}</button>
 			{/each}
 		</div>
-		{#if metronome.running && !practising && !wide}
-			<button class="primary" onclick={stop}>■ {prefs.bpm}</button>
-		{/if}
+		<div class="end"><SessionTimer /></div>
 	</header>
 
 	<nav aria-label="Main">
