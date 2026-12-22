@@ -1,5 +1,4 @@
 <script lang="ts">
-	import Check from '@lucide/svelte/icons/check';
 	import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
 	import { prefs, savePrefs, store } from '#lib/state/store.svelte.ts';
 	import { signIn, signOut, sync } from '#lib/state/sync.svelte.ts';
@@ -58,8 +57,9 @@
 			</select>
 		</label>
 		<p class="muted">
-			The timer in the header shows how long this session has run. It is highlighted with a <Check size={14} strokeWidth={3} aria-label="tick" /> once you reach the goal.
-			Tap it to pause; while paused, <RotateCcw size={14} aria-label="the reset button" /> starts a new session. After an hour away from the app, a new session starts by itself.
+			The timer shows how long this session runs.
+			Tap it to pause, then <RotateCcw size={14} aria-label="the reset button" /> starts a new session.
+			The timer resets after an hour away from the app.
 		</p>
 	</div>
 
@@ -87,6 +87,15 @@
 		gap: 1rem;
 		padding: 0.6rem 0;
 	}
+	/* The card's own padding gives the space at its top and bottom. */
+	label:first-child,
+	.row:first-child {
+		padding-top: 0;
+	}
+	label:last-child,
+	.row:last-child {
+		padding-bottom: 0;
+	}
 	input {
 		width: 1.5rem;
 		height: 1.5rem;
@@ -101,8 +110,5 @@
 		border-radius: 0.6rem;
 		min-height: 2.75rem;
 		padding: 0 0.6rem;
-	}
-	h2 {
-		margin-top: 0.75rem;
 	}
 </style>

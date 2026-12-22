@@ -1,5 +1,4 @@
 <script lang="ts">
-	import Check from '@lucide/svelte/icons/check';
 	import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
 	import { elapsed, formatElapsed } from '../state/session.ts';
 	import { store } from '../state/store.svelte.ts';
@@ -21,7 +20,6 @@
 		onclick={pauseOrResume}
 		aria-label="Practice time {text}{reached ? ', goal reached' : ''}. {paused ? 'Paused, tap to resume' : 'Tap to pause'}."
 	>
-		{#if reached}<Check size={16} strokeWidth={3} aria-hidden="true" />{/if}
 		{text}
 	</button>
 </div>
@@ -33,15 +31,13 @@
 		gap: 0.25rem;
 	}
 	.time {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.2rem;
 		background: none;
 		border-color: transparent;
 		font-variant-numeric: tabular-nums;
 		font-weight: 600;
 		padding-inline: 0.5rem;
 	}
+	/* Goal reached: accent colour and bold, nothing else. */
 	.reached {
 		color: var(--accent);
 		font-weight: 700;

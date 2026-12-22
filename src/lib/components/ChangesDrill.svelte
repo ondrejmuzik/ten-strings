@@ -187,7 +187,6 @@
 		min-height: 2.5rem;
 		padding: 0;
 		background: none;
-		color: var(--muted);
 	}
 	.options button[aria-pressed='true'] {
 		color: var(--accent);

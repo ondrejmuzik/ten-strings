@@ -48,7 +48,7 @@
 				savePrefs();
 			}}>Accent</button
 		>
-		<button onclick={tap}>Tap</button>
+		<button class="tap" onclick={tap}>Tap</button>
 	</div>
 
 	<button class="play primary with-icon" onclick={toggle}>
@@ -109,6 +109,23 @@
 		display: flex;
 		justify-content: space-between;
 		gap: 0.35rem;
+	}
+	/* Bar settings: outlined like the drill options, so Start and the tempo stand out.
+	   Tap sets the tempo, so it keeps the look of the tempo buttons. */
+	.row button:not(.tap) {
+		background: none;
+		font-weight: 400;
+	}
+	.row button[aria-pressed='true'] {
+		color: var(--accent);
+		border-color: var(--accent);
+		background: color-mix(in srgb, var(--accent) 10%, transparent);
+		font-weight: 600;
+		/* Drawn above its neighbour, so its whole accent border shows where they overlap. */
+		position: relative;
+	}
+	.row .segmented button + button {
+		margin-left: -1px;
 	}
 	.play {
 		min-height: 3.25rem;

@@ -101,6 +101,18 @@ h2 {
 	margin: 0.5rem 0;
 }
 
+/* The card's padding sets the space at its edges, not the margins of what is inside.
+   Expandable cards get theirs from the summary and [open] rules below. */
+div.card {
+	padding-block: 0.8rem;
+}
+.card > :first-child {
+	margin-top: 0;
+}
+.card > :last-child {
+	margin-bottom: 0;
+}
+
 .card > summary {
 	cursor: pointer;
 	padding: 0.8rem 0;
@@ -168,7 +180,7 @@ nav a {
 	align-items: center;
 	padding: 0.35rem 0.75rem;
 	text-decoration: none;
-	color: var(--muted);
+	color: var(--text);
 	font-size: 0.8rem;
 }
 
