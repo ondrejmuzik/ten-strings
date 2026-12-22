@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
+	import { untrack } from 'svelte';
 	import Checklist from '#lib/components/Checklist.svelte';
 	import { guitarPlan } from '#lib/data/guitar.ts';
 	import { formatText } from '#lib/data/naming.ts';
@@ -23,6 +24,14 @@
 	}
 
 	const show = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+
+	// On opening the Plan or switching instrument, jump to the next week. Ticking items does not
+	// move the page, and while week 1 is next the page stays at the top, with the plan's intro.
+	$effect(() => {
+		const [first] = weeks;
+		const target = untrack(() => next);
+		if (target && target !== first) document.getElementById(target.id)?.scrollIntoView({ block: 'start' });
+	});
 </script>
 
 {#key prefs.instrument}
@@ -121,6 +130,9 @@
 {/key}
 
 <style>
+	details[id] {
+		scroll-margin-top: 0.5rem;
+	}
 	.progress {
 		display: grid;
 		grid-template-columns: repeat(12, 1fr);
