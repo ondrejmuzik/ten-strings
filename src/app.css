@@ -1,12 +1,13 @@
 :root {
 	color-scheme: light dark;
-	--bg: light-dark(#faf7f2, #16140f);
-	--card: light-dark(#ffffff, #211e18);
-	--text: light-dark(#221f1a, #f0ebe1);
-	--muted: light-dark(#6d665a, #a69e8f);
-	--line: light-dark(#ded7ca, #3a352c);
-	--accent: light-dark(#a8481c, #f09257);
-	--on-accent: light-dark(#ffffff, #1d0f05);
+	/* Crimson & navy, from coolors.co/palette/780000-c1121f-fdf0d5-003049-669bbc */
+	--bg: light-dark(#fdf0d5, #001c2c);
+	--card: light-dark(#fffaf0, #003049);
+	--text: light-dark(#003049, #fdf0d5);
+	--muted: light-dark(#4a5f6e, #9fbcd0);
+	--line: light-dark(#ead9b5, #1d4a64);
+	--accent: light-dark(#c1121f, #f47a80);
+	--on-accent: light-dark(#ffffff, #2a0003);
 	font-family: system-ui, sans-serif;
 	line-height: 1.4;
 }
